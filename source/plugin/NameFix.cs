@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// MenuLayout "characterNames": { "Lenna": "Reina" }. Party names are stored per character in the save

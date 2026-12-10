@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// MenuLayout "cleanup": the game forces Il2CppSystem.GC.Collect() and calls Resources.UnloadUnusedAssets() once or

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Unknown-key warnings for MenuLayout files. JSON keys are case-sensitive and an unknown key is silently ignored by

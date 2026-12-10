@@ -2,7 +2,7 @@
 
 By **Raivshard**.
 
-A BepInEx plugin (`FF5MenuSprites.dll`) and toolkit for HD art and UI mods in **FINAL FANTASY V Pixel Remaster** (Steam, Windows).
+A BepInEx plugin (`SpriteModHD.dll`) and toolkit for HD art and UI mods in **FINAL FANTASY V Pixel Remaster** (Steam, Windows).
 
 **Other Pixel Remaster games:** should run in all PR games. Originally built on FF5 PR, so some bugs may reflect that. Use the game's folder name (`FF1` … `FF6`) in place of `FF5` in the paths below, e.g. `Modules\00-Mods\SpriteMod HD\FF6\`.
 
@@ -35,16 +35,18 @@ Not required, but tested and compatible: Memoria.FF5, Syldra, FFPR_Fix.
 
 ## Install
 
-Use the ready-made pack zip (Nexus page, or Releases on GitHub). The GitHub source tree has no compiled files: no `FF5MenuSprites.dll`, no shader bundle.
+Use the ready-made pack zip (Nexus page, or Releases on GitHub). The GitHub source tree has no compiled files: no `SpriteModHD.dll`, no shader bundle.
 
 1. Install BepInEx and KupoUI as their pages describe, and start the game once.
 2. Copy everything inside this pack's `install\` folder into the game folder (the folder with `FINAL FANTASY V.exe`). It adds:
-   - `BepInEx\plugins\FF5MenuSprites.dll`
+   - `BepInEx\plugins\SpriteModHD.dll`
    - `Modules\00-Mods\SpriteMod HD\FF5\` (settings file, guides, shader bundle; your art goes here too)
    - Other PR games: copy only the DLL and make `Modules\00-Mods\SpriteMod HD\FF6\MenuLayout.json` (your game's name in place of `FF6`) containing `{ }`. The pack's `MenuLayout.json` holds FF5 rules.
-3. Start the game. `BepInEx\LogOutput.log` should contain a line with `FF5MenuSprites`.
+3. Start the game. `BepInEx\LogOutput.log` should contain a line with `SpriteMod HD`.
 
-**Uninstall:** delete `BepInEx\plugins\FF5MenuSprites.dll` and the `Modules\00-Mods\SpriteMod HD` folder.
+**Upgrading from v0.1.36.37 or older:** the plugin file was renamed. Delete `BepInEx\plugins\FF5MenuSprites.dll`, or the new plugin stays off (the log says so). Your settings stay as they are.
+
+**Uninstall:** delete `BepInEx\plugins\SpriteModHD.dll` and the `Modules\00-Mods\SpriteMod HD` folder.
 
 ## Where to read next
 

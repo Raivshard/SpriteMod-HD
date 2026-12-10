@@ -4,7 +4,7 @@
 
 | Folder | What | Needs |
 |---|---|---|
-| `plugin\` | The BepInEx plugin `FF5MenuSprites.dll` (C#, net6.0) | .NET SDK 6 or later; the game with BepInEx 6 IL2CPP installed and started once |
+| `plugin\` | The BepInEx plugin `SpriteModHD.dll` (C#, net6.0) | .NET SDK 6 or later; the game with BepInEx 6 IL2CPP installed and started once |
 | `shaders\UnityProject\` | Ground-shadow shaders → `ff5shadow.bundle` | Unity **2019.4.26f1** exactly (the game's version) |
 | `tools\` | Helper tools (below) | Python 3 with Pillow; `UnityPy` for the bundle readers |
 | `tools\il2cpp_dump\` | Lists types, methods and fields of the game's interop DLLs | .NET SDK |
@@ -16,7 +16,7 @@ dotnet build plugin -c Release -p:Game="C:\Program Files (x86)\Steam\steamapps\c
 ```
 
 - `Game` = your game folder. The project references `BepInEx\core\*.dll` and `BepInEx\interop\*.dll` from it (not copied, not shipped).
-- Output: `plugin\bin\Release\net6.0\FF5MenuSprites.dll` → copy to `<game>\BepInEx\plugins\` with the game closed.
+- Output: `plugin\bin\Release\net6.0\SpriteModHD.dll` → copy to `<game>\BepInEx\plugins\` with the game closed.
 - The version is `Plugin.Version` in `Plugin.cs`.
 
 ## Shader bundle
