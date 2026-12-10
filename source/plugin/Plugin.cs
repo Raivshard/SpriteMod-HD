@@ -11,7 +11,7 @@ using Last.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Sizes and places the character sprite on each menu screen. Rules come from
@@ -20,12 +20,15 @@ namespace FF5MenuSprites
     /// scaled to "height" and moved by "moveDown"/"moveRight" (all in screen pixels at 1440p, converted to the
     /// current resolution), keeping the bottom centre as the anchor. Original layout is used if no rule matches.
     /// </summary>
-    [BepInPlugin("local.ff5.menusprites", "FF5 Menu Sprites", Version)]
+    [BepInPlugin(Id, "SpriteMod HD", Version)]
     public class Plugin : BasePlugin
     {
         /// <summary>Project version v0.M.SS.mm (milestone 0-9; small and minor two digits each), tracked in HANDOFF.md. BepInEx keeps only the first
         /// three parts (BepInPlugin.TryParseLongVersion), so the full string is logged on load.</summary>
-        internal const string Version = "0.1.36.37";
+        internal const string Version = "0.1.37.38";
+        /// <summary>BepInEx plugin ID and Harmony ID. Until v0.1.36.37 the plugin was FF5MenuSprites.dll with ID
+        /// "local.ff5.menusprites"; see OldDllFound.</summary>
+        internal const string Id = "local.spritemodhd";
         internal static ManualLogSource L;
         internal static string ConfigPath;
         static Canvas.WillRenderCanvases afterLayout; // kept referenced so it isn't collected
@@ -81,6 +84,19 @@ namespace FF5MenuSprites
             return fixedPath;
         }
 
+        /// <summary>Path of a leftover FF5MenuSprites.dll (the plugin's name before v0.1.37.38) anywhere under
+        /// BepInEx\plugins, or null.</summary>
+        static string OldDllFound()
+        {
+            try
+            {
+                foreach (var f in Directory.GetFiles(Paths.PluginPath, "FF5MenuSprites.dll", SearchOption.AllDirectories))
+                    return f;
+            }
+            catch (Exception e) { L?.LogWarning("[MenuLayout] checking for the old FF5MenuSprites.dll failed: " + e.Message); }
+            return null;
+        }
+
         /// <summary>If the rules file disappeared (moved), looks for it again, at most every 3 s.</summary>
         internal static void Relocate()
         {
@@ -97,6 +113,14 @@ namespace FF5MenuSprites
         public override void Load()
         {
             L = Log;
+            string oldDll = OldDllFound();
+            if (oldDll != null)
+            {
+                // The old DLL has another plugin ID, so BepInEx loads it too; both running would patch the game twice.
+                Log.LogError("[MenuLayout] SpriteMod HD v" + Version + " stays off: the old plugin file " + oldDll +
+                    " is still installed. Close the game, delete that file, and start again.");
+                return;
+            }
             Game = DetectGame();
             if (Game == null)
             {
@@ -107,13 +131,13 @@ namespace FF5MenuSprites
             try
             {
                 AddComponent<LayoutWatcher>();
-                Log.LogWarning("[MenuLayout] FF5 Menu Sprites v" + Version + " loaded for " + Game + "; rules file " + ConfigPath + " (info, not an error)");
+                Log.LogWarning("[MenuLayout] SpriteMod HD v" + Version + " loaded for " + Game + "; rules file " + ConfigPath + " (info, not an error)");
             }
             catch (Exception e)
             {
                 Log.LogError("[MenuLayout] could not start: " + e);
             }
-            var harmony = new HarmonyLib.Harmony("local.ff5.menusprites");
+            var harmony = new HarmonyLib.Harmony(Id);
             NameFix.Install(harmony);
             Cleanup.Install(harmony);
             ScrollSpacing.Install(harmony);
@@ -5186,10 +5210,10 @@ namespace FF5MenuSprites
                     foreach (var r in Rules) if (r.FontTypes.Contains(type)) { rule = r; break; }
                     if (rule == null) continue;
                     Add(txt, rule);
-                    if (global::FF5MenuSprites.Rules.Log && logged.Add(type + "|" + txt.name))
+                    if (global::SpriteModHD.Rules.Log && logged.Add(type + "|" + txt.name))
                         Plugin.L.LogInfo($"[TextStyles] {type}: '{txt.name}' text='{txt.text}'");
                 }
-                catch (Exception e) { if (global::FF5MenuSprites.Rules.Log) Plugin.L.LogInfo("[TextStyles] consider: " + e.Message); }
+                catch (Exception e) { if (global::SpriteModHD.Rules.Log) Plugin.L.LogInfo("[TextStyles] consider: " + e.Message); }
             }
         }
 
@@ -5208,7 +5232,7 @@ namespace FF5MenuSprites
                 foreach (var r in Rules) if (r.FontTypes.Contains(type)) { rule = r; break; }
                 if (rule == null) continue;
                 Add(txt, rule);
-                if (global::FF5MenuSprites.Rules.Log && logged.Add(type + "|" + txt.name))
+                if (global::SpriteModHD.Rules.Log && logged.Add(type + "|" + txt.name))
                     Plugin.L.LogInfo($"[TextStyles] {type}: '{txt.name}' text='{txt.text}'");
             }
         }
@@ -5513,7 +5537,7 @@ namespace FF5MenuSprites
             string file = Path.Combine(dir, "screen_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".tsv");
             using (var w = new StreamWriter(file, false, new System.Text.UTF8Encoding(false)))
             {
-                w.WriteLine($"# FF5MenuSprites screen dump, screen {Screen.width}x{Screen.height}; boxes in 1440p px (x from left, y from top); world sprites: world position and approx. screen box");
+                w.WriteLine($"# SpriteMod HD screen dump, screen {Screen.width}x{Screen.height}; boxes in 1440p px (x from left, y from top); world sprites: world position and approx. screen box");
                 try { w.WriteLine($"# textures: masterTextureLimit={QualitySettings.masterTextureLimit} streamingMipmapsActive={QualitySettings.streamingMipmapsActive} budget={QualitySettings.streamingMipmapsMemoryBudget:0}MB maxReduction={QualitySettings.streamingMipmapsMaxLevelReduction} aniso={QualitySettings.anisotropicFiltering}"); } catch (Exception e) { w.WriteLine("# textures: " + e.Message); }
                 try { foreach (var line in Elements.BgInfo()) w.WriteLine("# bg: " + line); } catch (Exception e) { w.WriteLine("# bg: " + e.Message); }
                 try { foreach (var line in Elements.OtherRenderers()) w.WriteLine("# renderer: " + line); } catch (Exception e) { w.WriteLine("# renderer: " + e.Message); }

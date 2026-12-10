@@ -10,7 +10,7 @@ This licence covers only the files in this pack. **Your own art, configs and oth
 
 ## Code, compiled files and data files
 
-Covered here: the plugin source and the compiled plugin (`FF5MenuSprites.dll`), the shader source and the compiled shader bundle (`ff5shadow.bundle`), the tools, the JSON schema and the example configs.
+Covered here: the plugin source and the compiled plugin (`SpriteModHD.dll`), the shader source and the compiled shader bundle (`ff5shadow.bundle`), the tools, the JSON schema and the example configs.
 
 You may, free of charge:
 

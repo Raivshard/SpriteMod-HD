@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Map-level shadows (light from the lower left, approved on the offline simulation

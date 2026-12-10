@@ -4,7 +4,7 @@ using System.IO;
 using System.Text.Json;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Flame frames for field fire effects (torches, fireplaces). How the game draws a map flame [verified, F8 dump

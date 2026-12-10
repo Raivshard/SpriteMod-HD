@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>FF5MenuSprites</AssemblyName>
-    <RootNamespace>FF5MenuSprites</RootNamespace>
+    <AssemblyName>SpriteModHD</AssemblyName>
+    <RootNamespace>SpriteModHD</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

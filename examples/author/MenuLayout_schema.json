@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "MenuLayout_schema.json",
-  "title": "FF5MenuSprites MenuLayout",
+  "title": "SpriteMod HD MenuLayout",
   "description": "MenuLayout.json and add-on files (MenuLayout.<name>.json). Units = px at 1440p. Keys starting with _ are notes. Full docs: MenuLayout_README.md. Keep in step with the plugin's Keys.cs.",
   "type": "object",
   "patternProperties": { "^_": {} },

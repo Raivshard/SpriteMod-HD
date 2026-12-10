@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.37.38 (unreleased)
+
+### Changed
+
+- **Plugin renamed to SpriteMod HD:** the file is now `SpriteModHD.dll` (was `FF5MenuSprites.dll`) and the BepInEx plugin ID is `local.spritemodhd` (was `local.ff5.menusprites`), since the plugin serves every PR game. Settings are not affected: `MenuLayout.json` and the rest of `Modules\00-Mods\SpriteMod HD\` stay where they are.
+- **Upgrading:** delete `BepInEx\plugins\FF5MenuSprites.dll` before or after copying the new pack. While the old file is still there, the new plugin stays off and `LogOutput.log` says which file to delete (so the game is never changed twice).
+
 ## v0.1.36.37 (2026-11-25)
 
 ### Fixed

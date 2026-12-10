@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Shared named styles (MenuLayout top-level "styles": { "name": { ...element keys... } }).

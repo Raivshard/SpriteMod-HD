@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// MenuLayout "fieldCeilingSigns": ceiling-layer tiles that should be drawn like wall (ground-layer) tiles, per tile sheet.

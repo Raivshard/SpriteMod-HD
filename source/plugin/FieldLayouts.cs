@@ -4,7 +4,7 @@ using System.IO;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// Map layout overrides (Tiled edits that move, add or remove tiles; "just keep the game directory

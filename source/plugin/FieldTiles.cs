@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// HD map tile sheets. Each field map layer is a mesh (Last.Map MapLayerMesh) whose material draws one tile sheet,

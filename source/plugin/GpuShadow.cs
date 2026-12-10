@@ -3,7 +3,7 @@ using System.IO;
 using Il2CppInterop.Runtime;
 using UnityEngine;
 
-namespace FF5MenuSprites
+namespace SpriteModHD
 {
     /// <summary>
     /// GPU ground shadows (2026-11-13, replaces groundShadow method A). Custom shaders come from

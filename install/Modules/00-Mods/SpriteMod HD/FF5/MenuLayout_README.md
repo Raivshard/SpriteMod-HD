@@ -1,6 +1,6 @@
 # MenuLayout.json: how to use it
 
-The settings file for the **FF5MenuSprites** plugin. It lives in `Modules\00-Mods\SpriteMod HD\FF5\MenuLayout.json`.
+The settings file for the **SpriteMod HD** plugin (`SpriteModHD.dll`). It lives in `Modules\00-Mods\SpriteMod HD\FF5\MenuLayout.json`.
 
 > **Other PR games:** should run in all PR games. Originally built on FF5 PR, so some bugs may reflect that. Use the game's folder name (`FF1` … `FF6`) in place of `FF5` in every path. Menu paths, battle tuning and the examples here come from FF5; settings that need certain maps or files say so.
 
